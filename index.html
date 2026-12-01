@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10172b">
+    <meta name="description" content="Imagine a world, explore it, and help it grow with WorldWeaver.">
+    <title>WorldWeaver — make a world of your own</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="WorldWeaver home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>world<span class="brand-light">weaver</span></span>
+        </a>
+        <div class="save-state" id="saveState" role="status" aria-live="polite">
+          <span class="save-dot"></span><span id="saveLabel">Saved locally</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro-row">
+          <div>
+            <p class="eyebrow">YOUR UNIVERSE, YOUR STORY</p>
+            <h1>A little world, <span>a lot of wonder.</span></h1>
+          </div>
+          <p class="intro-copy">Dream it up in a sentence. Then step inside and see what happens.</p>
+        </section>
+
+        <section class="workspace" aria-label="World explorer">
+          <aside class="left-column">
+            <section class="card creation-card">
+              <div class="section-heading">
+                <div><span class="step-number">01</span><h2>Imagine your world</h2></div>
+                <button class="text-button" id="examplesButton" type="button">Examples <span aria-hidden="true">⌄</span></button>
+              </div>
+              <label class="sr-only" for="worldPrompt">Describe the world you want to make</label>
+              <textarea id="worldPrompt" rows="3" placeholder="A floating city above the clouds, where airships carry curious travelers…"></textarea>
+              <p class="hint">Anything goes — a place, a feeling, or a whole universe.</p>
+              <div class="examples-menu" id="examplesMenu" hidden>
+                <p class="menu-label">PICK A SPARK</p>
+                <div id="exampleOptions"></div>
+              </div>
+              <button class="primary-button full-button" id="generateButton" type="button"><span aria-hidden="true">✦</span> Generate world</button>
+            </section>
+
+            <section class="card change-card">
+              <div class="section-heading">
+                <div><span class="step-number">02</span><h2>Shape what happens</h2></div>
+              </div>
+              <form id="changeForm">
+                <label class="sr-only" for="changeInput">Describe a change to this world</label>
+                <div class="input-with-button">
+                  <input id="changeInput" type="text" placeholder="Build a library beside the lake…" autocomplete="off">
+                  <button class="icon-submit" type="submit" aria-label="Apply change">↗</button>
+                </div>
+              </form>
+              <p class="hint">Add, change, or remove things with ordinary sentences.</p>
+              <div class="change-feedback" id="changeFeedback" aria-live="polite"></div>
+            </section>
+
+            <section class="card activity-card">
+              <div class="section-heading">
+                <div><span class="step-number">03</span><h2>World activity</h2></div>
+                <span class="day-pill" id="dayPill">Day 1</span>
+              </div>
+              <div class="event-highlight" id="eventHighlight">
+                <span class="event-icon" aria-hidden="true">✧</span>
+                <div><strong id="latestEventTitle">A new beginning</strong><p id="latestEventText">Your world is waiting to be explored.</p></div>
+              </div>
+              <div class="activity-actions">
+                <button class="secondary-button" id="advanceButton" type="button"><span aria-hidden="true">◷</span> Advance one day</button>
+                <button class="pause-button" id="pauseButton" type="button" aria-label="Pause world time" aria-pressed="false" title="Pause world time">Ⅱ</button>
+              </div>
+            </section>
+
+            <section class="card worldfolk-card">
+              <div class="section-heading">
+                <div><span class="section-glyph" aria-hidden="true">☻</span><h2>Worldfolk</h2></div>
+                <span class="subtle-count" id="folkCount">0 residents</span>
+              </div>
+              <div class="conversation" id="conversation" aria-live="polite"></div>
+            </section>
+          </aside>
+
+          <section class="planet-column" aria-label="World map">
+            <div class="planet-toolbar">
+              <div class="world-heading">
+                <p class="eyebrow" id="worldMood">A WORLD OF YOUR OWN</p>
+                <h2 id="worldName">Untitled World</h2>
+                <p id="worldDescription">Your next idea could be anywhere.</p>
+              </div>
+              <div class="toolbar-actions">
+                <button class="round-control" id="rotationButton" type="button" aria-label="Pause planet rotation" aria-pressed="false" title="Pause rotation">⟳</button>
+                <button class="round-control" id="zoomOutButton" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+                <button class="round-control" id="zoomInButton" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+                <button class="round-control" id="resetViewButton" type="button" aria-label="Reset globe view" title="Reset view">⌂</button>
+              </div>
+            </div>
+            <div class="globe-frame" id="globeFrame">
+              <div class="space-stars" aria-hidden="true"></div>
+              <canvas id="worldCanvas" role="img" aria-label="Interactive illustrated globe. Select a location from the map or the location list below."></canvas>
+              <div class="globe-caption"><span class="live-dot"></span><span id="mapCaption">A whole world, waiting</span></div>
+              <div class="globe-legend" aria-label="Map legend">
+                <span><i class="legend-city"></i> Places</span><span><i class="legend-object">⬡</i> Objects</span><span><i class="legend-person">●</i> Worldfolk</span><span><i class="legend-event">✦</i> Events</span>
+                <span><i class="legend-route"></i> Travel route</span><span><i class="legend-trade"></i> Trade route</span><span><i class="legend-message"></i> Message arc</span>
+              </div>
+              <div class="globe-hint" aria-hidden="true">DRAG TO EXPLORE <span>·</span> SCROLL TO ZOOM</div>
+              <div class="map-tooltip" id="mapTooltip" role="tooltip"></div>
+              <div class="loading-overlay" id="loadingOverlay" hidden><span class="loader"></span><span>Weaving your world…</span></div>
+            </div>
+            <div class="globe-bottom">
+              <div class="selected-location" id="selectedLocation">
+                <span class="selected-icon" id="selectedIcon" aria-hidden="true">◎</span>
+                <div><span class="detail-label" id="selectedType">WORLD OVERVIEW</span><strong id="selectedName">Every story starts somewhere</strong><p id="selectedDescription">Choose a marker to discover what’s there.</p></div>
+              </div>
+              <div class="globe-utility">
+                <button class="utility-button" id="saveButton" type="button">↓ <span>Save world</span></button>
+                <button class="utility-button" id="newWorldButton" type="button">＋ <span>New world</span></button>
+              </div>
+            </div>
+          </section>
+
+          <aside class="right-column">
+            <section class="card explore-card">
+              <div class="tab-list" role="tablist" aria-label="World details">
+                <button class="tab-button active" id="tab-locations" type="button" role="tab" aria-selected="true" aria-controls="tabPanel" data-tab="locations">Places</button>
+                <button class="tab-button" id="tab-characters" type="button" role="tab" aria-selected="false" aria-controls="tabPanel" data-tab="characters">People</button>
+                <button class="tab-button" id="tab-rules" type="button" role="tab" aria-selected="false" aria-controls="tabPanel" data-tab="rules">Rules</button>
+                <button class="tab-button" id="tab-events" type="button" role="tab" aria-selected="false" aria-controls="tabPanel" data-tab="events">Events</button>
+              </div>
+              <div class="tab-panel" id="tabPanel" role="tabpanel" aria-labelledby="tab-locations"></div>
+            </section>
+            <section class="card detail-card" id="detailCard">
+              <div class="detail-card-top"><span class="section-glyph" id="detailGlyph" aria-hidden="true">⌖</span><span class="detail-label" id="detailCategory">WORLD GUIDE</span></div>
+              <h3 id="detailTitle">Take a closer look</h3>
+              <p id="detailBody">Select a place or Worldfolk to learn more about their corner of the world.</p>
+              <div class="detail-extra" id="detailExtra"></div>
+            </section>
+          </aside>
+        </section>
+
+        <footer class="footer-bar">
+          <span>Made of imagination <span class="footer-star">✦</span></span>
+          <span>Saved on this device · No account needed</span>
+          <a class="texture-credit" href="https://svs.gsfc.nasa.gov/2915" target="_blank" rel="noreferrer">Earth texture: NASA / Blue Marble</a>
+          <button id="resetButton" type="button">Reset saved world</button>
+        </footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
