@@ -10,6 +10,18 @@
 - [ ] Show places, objects, Worldfolk, and events as visible scene elements that can be selected.
 - [ ] Add useful mouse, keyboard, and touch controls, plus a clear way to return to Earth.
 
+## 3D visual design and asset workflow
+- [ ] Choose one consistent stylized art direction for buildings, terrain, plants, props, and Worldfolk.
+- [ ] Start with a matching set of ready-made 3D assets from Kenney (https://kenney.nl/assets); record the selected packs and their licenses.
+- [ ] Use VS Code/Copilot to integrate and arrange finished models rather than construct every detailed object from basic shapes.
+- [ ] Use Blender (https://www.blender.org/) to visually edit assets or create unique models when needed; export web-ready glTF/GLB files.
+- [ ] Load glTF/GLB models into Three.js using GLTFLoader, with reusable assets and consistent scale, orientation, and materials.
+- [ ] Build one polished small village as the visual reference before expanding prompt-generated worlds.
+- [ ] Improve the village with recognizable roofs, doors and windows, varied vegetation, paths, water, cohesive colors, soft lighting, and shadows.
+- [ ] Add suitable character models and walking animations that match the environment's style.
+- [ ] Keep model and texture sizes suitable for the web, reuse loaded assets, and check appearance and performance on desktop and phone.
+- [ ] Document asset locations and the Blender-to-Three.js workflow so future generated worlds reuse the same visual quality.
+
 ## Fast terrain generation
 - [ ] Turn each prompt into a compact world description (biome, colors, terrain, places, people, and landmarks).
 - [ ] Build terrain from reusable meshes/materials and seeded procedural placement.
