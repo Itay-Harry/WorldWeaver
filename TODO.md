@@ -22,9 +22,9 @@
 The priority here is the appearance of the world itself: buildings, terrain, vegetation, materials, and characters. Camera and dashboard changes alone do not complete this work.
 
 ### 1. Establish the visual style
-- [ ] Choose a cohesive stylized look with a shared color palette, model detail level, and material treatment.
-- [ ] Select a matching set of ready-made 3D assets from Kenney (https://kenney.nl/assets). Check each pack's actual formats and license before importing.
-- [ ] Record asset sources and licenses in an asset credits document. Avoid mixing incompatible realistic and low-poly packs.
+- [x] Choose a cohesive stylized look with a shared color palette, model detail level, and material treatment. (Colorful low-poly storybook village; see docs/asset-credits.md.)
+- [x] Select a matching set of ready-made 3D assets from Kenney (https://kenney.nl/assets). Check each pack's actual formats and license before importing. (Nature Kit + Building Kit selected; download/archive inspection remains pending.)
+- [x] Record asset sources and licenses in an asset credits document. Avoid mixing incompatible realistic and low-poly packs. (docs/asset-credits.md)
 - [ ] Keep VS Code/Copilot responsible for integration and behavior; use finished models for detailed objects rather than assembling the entire world from placeholder boxes.
 
 ### 2. Prepare reusable models
