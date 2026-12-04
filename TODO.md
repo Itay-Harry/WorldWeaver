@@ -195,6 +195,69 @@ Use these requirements when creating the 3D design. The visual style and the emp
 - [ ] Fix floating objects, intersecting models, unreadable labels, mismatched styles, and confusing composition before adding more asset types.
 - [ ] Ask for visual review of the screenshots before treating the art direction as finished.
 
+### Concrete 3D build order
+
+Build and review these visible steps one at a time. Do not begin by generating a fully populated village.
+
+1. [ ] **Empty planet:** replace the canvas globe with a true 3D Earth sphere. Show oceans, continents, a thin atmosphere, soft sunlight, and a dark star background. Show no cities, roads, plants, animals, people, or lights on the surface.
+2. [ ] **Select a place:** let the player choose a point on Earth. Highlight that point and show its coordinates or place name without inventing a town there.
+3. [ ] **Travel to the surface:** move the camera from orbit to a clean, empty ground view at the selected place. Preserve the planet location and do not add scenery during the camera transition.
+4. [ ] **Add one landform:** when the player asks for a specific landform, show a placement preview, then create only that landform. Test a mountain, a lake, and a flat plain as separate requests.
+5. [ ] **Add one living thing:** when the player asks for a named plant or animal, show one recognizable model in the requested location. Do not turn one tree into a forest or one animal into a herd.
+6. [ ] **Add a person or structure:** only after the player explicitly asks, add the requested person, building, or settlement. Keep its appearance and location attached to the saved world data.
+7. [ ] **Advance time:** show a small visible population or growth change only when the player has introduced the life and enabled a rule that permits the change.
+8. [ ] **Save and reopen:** reload the game and confirm that the exact objects, counts, locations, and camera state remain.
+9. [ ] **Expand:** only after these steps look good, add more regions, model types, biomes, and larger populations using the same visual rules.
+
+### Exact look and feel guide
+
+- [ ] Use a stylized, colorful storybook 3D style with clean low-poly shapes, recognizable silhouettes, rounded edges where appropriate, and gentle material detail.
+- [ ] Keep the Earth planet view elegant and readable: deep navy space (`#081323`), deep blue ocean (`#174C6B`), muted stone land (`#AFA48A`), and a thin blue-green atmosphere rim (`#77D9D2`).
+- [ ] Keep the initial land barren and unlit by cities. Do not add green vegetation colors until the player has added plant life.
+- [ ] Use a warm sunlit key light, a soft cool fill light, and subtle contact shadows so forms read clearly without black patches.
+- [ ] Keep surfaces mostly matte. Reserve shiny materials for things that should look wet, glassy, or metallic.
+- [ ] Use three main levels of detail in each view: large land shapes first, medium objects second, small accents last.
+- [ ] Ensure objects have a readable silhouette at the camera distance where they are meant to be seen.
+- [ ] Use model variants for repeated objects, with controlled changes to height, rotation, color, and shape.
+- [ ] Keep water edges visible with a clear shoreline; use small waves or shimmer only as a restrained visual effect.
+- [ ] Give mountains a readable peak and slope shape; give hills broad, gentle forms; keep plains visibly flatter.
+- [ ] Use separate visual palettes for later player-added biomes, and record each palette in the art guide before creating its assets.
+- [ ] Give plants distinct trunks, crowns, leaves, and growth stages; use the player's selected species rather than a generic tree for every plant.
+- [ ] Give animals distinct body proportions, markings, and idle or walking poses; do not use an icon as their final model.
+- [ ] Give people clear head, body, clothing, and walking animations; keep their size consistent with doors, paths, and furniture.
+- [ ] Give buildings a clear roof shape, walls, windows, door, base, and entrance direction; make special landmarks recognizable from above.
+- [ ] Use a small amount of environmental motion—such as slow water movement or a turning windmill—only when that object exists in the world.
+- [ ] Avoid default particle clouds, random floating islands, decorative planets, glowing city dots, and other scenery the player did not add.
+- [ ] Keep UI panels dark and quiet around the scene, with one clear accent color for the selected item and simple icons instead of a large permanent legend.
+
+### Renderer and model quality rules
+
+- [ ] Keep world data separate from Three.js meshes so a visual model can be replaced without changing the object's identity, history, or population record.
+- [ ] Store latitude/longitude for planet locations and local coordinates for objects on the surface.
+- [ ] Convert planet coordinates into the same scene position every time so an object does not drift when the camera changes.
+- [ ] Use a ground-contact point at the base of each object; keep the model origin and placement anchor documented in the asset catalog.
+- [ ] Set the correct color space for texture maps and renderer output; check the actual colors in the browser because incorrect color conversion can make a scene look washed out or too dark.
+- [ ] Resize the renderer and camera to match the display area; preserve the correct aspect ratio and cap the drawing resolution on high-density phones if performance drops.
+- [ ] Use soft shadow settings and limit shadow-casting lights; verify shadows on mobile before enabling them for every object.
+- [ ] Reuse cached geometry and materials. Use instancing for repeated scenery such as grass or many copies of the same tree, while preserving a unique world ID for each player-added item.
+- [ ] Use lower-detail versions for distant views and swap to detailed models only when the player zooms closer.
+- [ ] Keep animation updates limited to visible objects and stop or reduce background motion when the tab is hidden.
+- [ ] Add a no-WebGL fallback that still lets the player inspect the saved world list and details.
+- [ ] Record loading time, draw calls, frame rate, model sizes, and tested device whenever a visual change is reviewed.
+
+### Visual review checklist for every new asset type
+
+- [ ] Check its front, side, top, and in-game camera views.
+- [ ] Check it against the ground with the real game light and shadow settings.
+- [ ] Check its scale beside a known-size object such as a person, door, path, or tree.
+- [ ] Check it at close, normal, and far zoom levels.
+- [ ] Check that its name and type remain readable when selected.
+- [ ] Check that it still matches the chosen art style beside previously approved assets.
+- [ ] Check that it does not overlap, float, clip into terrain, block paths, or cover other selected items.
+- [ ] Check that the asset's animation starts, pauses, and resumes correctly if it is animated.
+- [ ] Check the file with the glTF validator and preview it in VS Code, then check it again in the running game.
+- [ ] Approve one asset before making many variations of that asset type.
+
 ### 3D design workflow and tools
 
 - [ ] Use Blender as the main visual design tool for making and editing scene models; use VS Code to build the website and connect the models to the game.
