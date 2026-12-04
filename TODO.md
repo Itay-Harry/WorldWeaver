@@ -271,6 +271,76 @@ Use these requirements when creating the 3D design. The visual style and the emp
 
 **Phase 5 is done when:** a player can go from Earth to a local 3D scene, explore and select its contents, then return to Earth without losing their place.
 
+### More 3D ideas for exploration and building
+
+These ideas make the 3D world more fun to explore and shape. Add them after the basic Earth-to-world controls work. They must follow the main rule: show only details the player has added or explicitly chosen to generate.
+
+#### Explore at different scales
+
+- [ ] Add three clear view levels: whole planet, selected region, and close local view.
+- [ ] Let the player zoom from orbit toward the selected place and clearly see the scale change.
+- [ ] Add a small globe locator in local view so the player can tell where they are on Earth.
+- [ ] Add a north/compass indicator and a scale bar in local view.
+- [ ] Add an optional map view that labels only places already present in the world.
+- [ ] Let the player bookmark a view and return to it later.
+- [ ] Add a cinematic orbit button that slowly circles the current scene, with a stop button.
+- [ ] Keep all cinematic camera movement optional and let the player interrupt it at any time.
+- [ ] Add a photo mode that hides panels, frames the selected view, and saves a screenshot.
+- [ ] Use camera presets such as planet overview, selected object, landscape, and resident view.
+
+#### Give the player direct 3D building tools
+
+- [ ] Add an optional place mode: choose a detail the player has already described, point to a spot, preview it, then confirm placement.
+- [ ] Let the player move, rotate, resize, recolor, or remove a selected object using clear on-screen controls.
+- [ ] Show a translucent placement preview before an object is committed to the saved world.
+- [ ] Snap roads, bridges, fences, and paths to terrain when the player requests those items.
+- [ ] Offer undo and redo buttons near the 3D view.
+- [ ] Show a side-by-side before/after preview for large terrain or climate edits.
+- [ ] Add a small brush only for explicit player actions such as painting a forest after the player has added that plant type.
+- [ ] Let the player choose brush size, spacing, and count before placing repeated items.
+- [ ] Never turn a single tree or animal request into a whole forest or herd without the player's choice.
+- [ ] Add a visible object inspector with name, type, size, position, appearance, and any behavior rules.
+- [ ] Let the player edit object details in the inspector and update only that object.
+- [ ] Show warnings before moving or deleting a place that has residents or objects connected to it.
+
+#### Make the world respond visibly to time
+
+- [ ] Add a timeline with pause, one-step advance, and optional faster playback.
+- [ ] Add a clear date or world-day label that changes with each step.
+- [ ] Add a time-lapse view that shows only changes that actually occurred between saved time steps.
+- [ ] Let the player scrub back through saved history without overwriting the current state.
+- [ ] Show a short event marker above the location where an event actually happened.
+- [ ] Animate population changes with a small, readable effect and show the old and new counts.
+- [ ] If the player added a plant and enabled its growth rule, show gradual growth across time steps rather than instantly replacing it with a mature forest.
+- [ ] If the player added people and enabled population growth, show births, movement, or settlement growth only when the saved rules allow it.
+- [ ] Add weather visuals only after the player has added or enabled a weather system.
+- [ ] Let the player open a "why did this change?" explanation linked to the rule, resource, or event behind it.
+- [ ] Keep simulation changes deterministic from the saved world state and time step so revisiting history is consistent.
+
+#### Add detail without clutter
+
+- [ ] Use gentle glow, a ring, or a clean outline to show what is selected.
+- [ ] Use labels that appear near the selected object and fade or simplify when zoomed out.
+- [ ] Group crowded labels into a count badge that opens the group when selected.
+- [ ] Use separate optional visual layers for terrain names, routes, resources, life, people, and events.
+- [ ] Let the player turn each map layer on or off without deleting its world data.
+- [ ] Add a minimap only in local exploration, and keep it small enough not to cover the scene.
+- [ ] Use environmental sound only as an optional setting, with volume and mute controls.
+- [ ] Add simple ambient motion, such as a water shimmer or slow cloud movement, without making the camera or scene distracting.
+- [ ] Keep interaction animations short and calm; avoid jump scares, flashing, and strong camera shake.
+- [ ] Show a clear empty-state message when a region has no player-added objects.
+
+#### Check real 3D quality
+
+- [ ] Test Earth, terrain, water, one object, one living thing, and a small population in the real game camera.
+- [ ] Check every model in bright daylight, shade, and at night if those lighting states exist.
+- [ ] Check that colors remain readable for color-blind players and do not rely on color alone to identify object types.
+- [ ] Check object silhouettes at phone size and at the farthest camera distance where they appear.
+- [ ] Check that selecting an item never causes a sudden camera jump that loses the rest of the scene.
+- [ ] Compare the model preview in VS Code with the model inside the game and fix any lighting or scale mismatch.
+- [ ] Keep screenshots of before-and-after visual changes so a reviewer can see what improved.
+
+
 ## Phase 6 — Build the cumulative World DNA and incremental editor
 
 - [ ] Define a versioned World DNA structure that stores the current world state, not a one-shot instruction to fill in a complete world.
