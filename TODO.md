@@ -411,6 +411,67 @@ These ideas make the 3D world more fun to explore and shape. Add them after the 
 - [ ] Keep screenshots of before-and-after visual changes so a reviewer can see what improved.
 
 
+### More 3D ideas: shape Earth one feature at a time
+
+- [ ] Add a planet-layer switcher for land height, ocean depth, temperature, rainfall, minerals, life, and settlements; toggling a layer changes the view only and never deletes data.
+- [ ] Let the player choose a specific map location before adding any surface feature.
+- [ ] Add a terrain edit preview with the selected feature name, size, height, and exact position before the player confirms.
+- [ ] Add landforms one at a time: hill, mountain, valley, cliff, canyon, crater, dune, island, and plain.
+- [ ] Let the player choose whether an added mountain is one peak, a ridge, or a small range.
+- [ ] Add water features one at a time: pond, lake, river, waterfall, sea, or ocean.
+- [ ] Make rivers follow a visible route downhill and meet lakes or oceans cleanly when the player requests a connection.
+- [ ] Add a clear shoreline and underwater edge so water depth is visible from orbit and in close view.
+- [ ] Let the player select a ground material—stone, sand, soil, snow, ice, or volcanic rock—only after that material is added or chosen.
+- [ ] Show terrain height with a subtle color ramp and optional contour lines that can be turned on or off.
+- [ ] Add a cross-section view that shows the selected terrain from the side, including height and layers, without changing the normal 3D scene.
+- [ ] Add an optional world grid and coordinate readout for precise placement; hide them for a clean view.
+- [ ] Make one terrain edit affect only the selected region unless the player chooses a planet-wide change.
+- [ ] Let the player compare a terrain area before and after an edit before saving the change.
+- [ ] Add mountains, lakes, and islands with a consistent edge style, scale, and lighting so they look like parts of the same planet.
+- [ ] Add clouds, storms, rain, snow, auroras, or seasonal color changes only after the player adds or enables the matching weather or climate rule.
+- [ ] Keep the night side dark except for natural light sources the player has added; never invent city lights.
+- [ ] Make a small time-of-day control that moves the sun and shadows without changing the world's saved objects.
+- [ ] Add a planet rotation speed control and a stop button for people who want to inspect the surface.
+- [ ] Include a quick return-to-empty-Earth action that changes the view without resetting the player's saved world.
+
+### More 3D ideas: design life and its DNA
+
+- [ ] Add a species-creation panel with name, body shape, size, colors, movement, habitat, food, lifespan, and reproduction settings.
+- [ ] Turn those chosen traits into a visible 3D preview before the species is added to the world.
+- [ ] Let the player choose whether a species begins as one individual, a pair, a group, or an exact population count.
+- [ ] Keep the initial count at zero until the player adds the species.
+- [ ] Give each species a saved identity and visual model so it remains recognizable after reloading.
+- [ ] Let the player choose or describe traits such as wings, fins, legs, shell, fur, scales, leaves, or unusual features.
+- [ ] Build the model from the selected traits in a consistent style; do not make a random creature that ignores the player's description.
+- [ ] Let the player inspect the species' habitat, diet, needs, movement, and population rules.
+- [ ] Add visible habitat boundaries only when the player sets them or a species definition requires them.
+- [ ] Let the player decide whether a species is allowed to reproduce, migrate, compete, or interact with another species.
+- [ ] Show a simple ecosystem relationship view that appears only when the player opens it.
+- [ ] Draw a clear link between two species only when a saved rule connects them, such as food, protection, or competition.
+- [ ] Show a warning when a newly added species has no suitable habitat or food, then let the player decide how to handle it.
+- [ ] Let the player turn a population rule off without deleting the individuals already present.
+- [ ] Keep humans as a species the player must explicitly create; do not add people when creating a planet, landform, plant, or animal.
+- [ ] Add a human or resident design panel with appearance, clothing, name, starting group size, and behavior rules when the player chooses to create people.
+- [ ] Show each person's saved identity and location, even when many people are rendered together as a visible crowd.
+- [ ] Use a selected-person view to zoom into a person or animal and inspect its details without losing the planet's location.
+- [ ] Show births, deaths, movement, and population totals in the timeline only when those systems have been introduced and enabled.
+- [ ] Explain population changes with a short cause such as food, habitat, reproduction rule, or player action.
+- [ ] Never make the population jump from zero to a large group without an explicit creation action or a visible sequence of enabled simulation steps.
+
+### More 3D ideas: show how the world has changed
+
+- [ ] Add a world-history timeline with saved checkpoints named by the player's actions, such as “first lake” or “first people.”
+- [ ] Let the player scrub through checkpoints and watch only the changes that occurred between them.
+- [ ] Add an optional side-by-side comparison of two saved versions of the same area.
+- [ ] Highlight new, changed, and removed objects with different temporary outlines during history playback.
+- [ ] Let the player select a change marker to see the exact instruction and details that caused it.
+- [ ] Add a world statistics card that reports only facts that exist in saved data, such as land area, number of added species, population, or number of places.
+- [ ] Keep statistics hidden until the player opens the card so the scene stays clean.
+- [ ] Add a “show me what changed” button after one time step and focus the camera on the changed object or location.
+- [ ] Include a “nothing changed” message when the simulation step has no valid changes; do not create a fake event to fill the screen.
+- [ ] Let the player export a screenshot or a short orbit clip of the current world state.
+- [ ] Keep a private, local visual history so screenshots or history do not upload the player's world anywhere without their choice.
+
 ## Phase 6 — Build the cumulative World DNA and incremental editor
 
 - [ ] Define a versioned World DNA structure that stores the current world state, not a one-shot instruction to fill in a complete world.
