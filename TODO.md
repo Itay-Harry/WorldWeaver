@@ -137,6 +137,64 @@ The first reference village is only a **visual quality benchmark** for models, l
 
 ## Phase 4 — Create the first polished local 3D scene
 
+### Specific visual design instructions
+
+Use these requirements when creating the 3D design. The visual style and the empty-Earth rules are part of the feature, not optional decoration.
+
+#### Overall look
+
+- [ ] Use the documented colorful, low-poly storybook direction consistently across Earth, terrain, models, people, animals, lighting, and interface accents.
+- [ ] Prefer clear, recognizable silhouettes, friendly proportions, clean geometry, and carefully chosen materials over tiny surface details that disappear at normal camera distance.
+- [ ] Use a coordinated palette: deep blue space, clear blue oceans, natural land colors, and controlled accent colors for selected items and UI.
+- [ ] Keep each added region's colors distinct enough to understand its terrain or biome, while keeping one shared art direction across the whole planet.
+- [ ] Do not mix realistic scanned models with low-poly models in the same scene unless they are deliberately restyled to match.
+- [ ] Do not leave primitive cubes, blank spheres, dots, or emoji as the final visual for a requested building, animal, person, plant, or landmark.
+- [ ] Use simple 3D placeholders only while blocking out a scene, then replace them with designed models before calling the graphics finished.
+
+#### Empty Earth and incremental additions
+
+- [ ] Make the first view a beautiful, clearly empty Earth: show the planet's land and oceans, atmosphere, and space, but no surface life, people, buildings, roads, or towns.
+- [ ] Make the empty state feel intentional, not unfinished: use a clean orbital camera, a thin atmospheric rim, subtle star field, and gentle lighting without adding surface objects.
+- [ ] Keep newly created worlds empty after reload until the player adds details.
+- [ ] When the player adds a thing, show that exact thing in the 3D world with a recognizable shape, correct scale, and clear location.
+- [ ] Make new additions noticeable with a brief, calm arrival effect or selection glow, then return them to the normal scene style.
+- [ ] Keep all accepted items visible in the world or accessible by selecting their mapped location; do not reduce every item to an unlabeled marker.
+- [ ] Show an item's name and useful details when selected; keep labels uncluttered when the camera is zoomed out.
+- [ ] Never add humans, animals, plants, buildings, or civilizations unless the player explicitly adds them or explicitly enables a saved rule that can create them.
+- [ ] Keep changes cumulative: a new instruction adds or edits its target and leaves unrelated parts of the world intact.
+- [ ] Make population changes visible one time step at a time; show individual characters for small groups and a readable group view for large populations without losing their saved identities.
+
+#### Terrain, life, and buildings
+
+- [ ] Make terrain visibly three-dimensional with smooth transitions between plains, hills, mountains, shores, and water where those features exist.
+- [ ] Make coastlines, rivers, and lakes meet the terrain cleanly; avoid water cutting through land or hovering above it.
+- [ ] Make each player-added biome visually recognizable through terrain forms, colors, and matching assets.
+- [ ] Add plants only after the player introduces them; vary their height, shape, spacing, and grouping without covering paths or landmarks.
+- [ ] Make animals recognizable by body shape, size, markings, and movement; keep them in habitats that exist in the saved world.
+- [ ] Make humans recognizable as individual characters with distinct clothing, colors, and silhouettes if and only if the player adds humans.
+- [ ] Build houses and landmarks with roofs, doors, windows, entrances, and proportions that read clearly from both overview and close-up views.
+- [ ] Place buildings on stable ground, point entrances toward reachable paths, and prevent trees or props from blocking doors.
+- [ ] Use paths, bridges, and roads only when the player adds them or asks for a settlement layout.
+- [ ] Use model variations so repeated objects do not look like copy-pasted clones.
+
+#### Camera, lighting, and feedback
+
+- [ ] Give Earth view a calm orbital camera with a visible horizon, readable continents, and enough space around the planet for controls and labels.
+- [ ] Give local scenes a slightly elevated, angled camera that shows both the ground layout and the height of buildings and terrain.
+- [ ] Let the player rotate, pan, and zoom without losing the selected item or becoming stuck inside the scene.
+- [ ] Use soft daylight, readable shadows, subtle atmospheric depth, and restrained highlights; avoid harsh black shadows, blown-out colors, excessive glow, or fog that hides objects.
+- [ ] Keep the selected item brighter or outlined enough to find, but do not permanently outline every object.
+- [ ] Animate only changes that help explain what happened, such as an item appearing or residents walking; keep decorative movement subtle and respect reduced-motion settings.
+- [ ] Make every graphic remain clear on a phone-sized screen, not only on a large desktop preview.
+
+#### Visual review gate
+
+- [ ] Review the empty Earth, a newly added single item, a small populated area, and a larger scene as four separate visual states.
+- [ ] Capture screenshots at planet view, local overview, and close-up view.
+- [ ] Check that every requested item is recognizable, sits at the right scale, and matches the visual guide.
+- [ ] Fix floating objects, intersecting models, unreadable labels, mismatched styles, and confusing composition before adding more asset types.
+- [ ] Ask for visual review of the screenshots before treating the art direction as finished.
+
 ### 3D design workflow and tools
 
 - [ ] Use Blender as the main visual design tool for making and editing scene models; use VS Code to build the website and connect the models to the game.
@@ -191,7 +249,7 @@ The first reference village is only a **visual quality benchmark** for models, l
 - [ ] Check that character movement does not look like sliding or pass through buildings.
 - [ ] Save overview and close-up screenshots of the reference scene as a visual standard.
 
-**Phase 4 is done when:** the reference village has a consistent, recognizable style, useful models rather than final placeholder boxes, and no obvious floating, overlap, or scale problems.
+**Phase 4 is done when:** the empty Earth looks intentional, added details look like the exact things the player requested, the visual style is consistent at planet and local scale, and screenshot review shows no obvious placeholder art, floating objects, intersections, or scale problems.
 
 ## Phase 5 — Travel from Earth into a world
 
