@@ -27,4 +27,7 @@ The globe uses the locally bundled `assets/earth-blue-marble.png`, a 2048 × 102
 
 The texture is rendered onto a sphere in the existing 2D canvas, with longitude/latitude mapping, interactive rotation and zoom, local markers, and an approximate UTC-based day/night terminator. This avoids a WebGL dependency and keeps the map available offline.
 
-The offline place matcher includes a curated set of major cities and continent names. Unknown place names are treated as fictional and labeled as such rather than being geocoded. The Blue Marble surface data is a 2001/2002 composite, and the day/night shading is an approximate solar model rather than a live satellite view.
+The offline place matcher includes a curated set of major cities and continent names. Unknown place names are treated as fictional and labeled as such rather than being geocoded. The Blue Marble surface data is a 2001/2002 composite, and the day/night shading is an approximate solar model rather than a live satellite view. 
+
+
+More coming soon...
