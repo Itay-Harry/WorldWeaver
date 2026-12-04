@@ -245,6 +245,13 @@ Build and review these visible steps one at a time. Do not begin by generating a
 - [ ] Add a no-WebGL fallback that still lets the player inspect the saved world list and details.
 - [ ] Record loading time, draw calls, frame rate, model sizes, and tested device whenever a visual change is reviewed.
 
+#### Official implementation references
+
+- [ ] Follow the [Three.js responsive design guide](https://threejs.org/manual/pages/responsive.html) for resizing the canvas and camera; cap internal pixel resolution when high-density displays hurt performance.
+- [ ] Follow the [Three.js color management guide](https://threejs.org/manual/pages/color-management.html) so textures and materials appear with the intended colors.
+- [ ] Use the [Three.js lighting guide](https://threejs.org/manual/pages/lights.html) and [shadow guide](https://threejs.org/manual/pages/shadows.html) to tune soft, readable lighting without enabling expensive shadows everywhere.
+- [ ] Use the [Three.js object optimization guide](https://threejs.org/manual/pages/optimize-lots-of-objects.html) and [InstancedMesh documentation](https://threejs.org/docs/pages/InstancedMesh.html) for repeated scenery while keeping each world object selectable by its saved ID.
+
 ### Visual review checklist for every new asset type
 
 - [ ] Check its front, side, top, and in-game camera views.
