@@ -137,6 +137,24 @@ The first reference village is only a **visual quality benchmark** for models, l
 
 ## Phase 4 — Create the first polished local 3D scene
 
+### 3D design workflow and tools
+
+- [ ] Use Blender as the main visual design tool for making and editing scene models; use VS Code to build the website and connect the models to the game.
+- [ ] Make a short visual guide before producing lots of assets: shapes, colors, materials, lighting, model scale, terrain style, and how people and animals should look.
+- [ ] Keep the empty-Earth starting screen free of scenery that the player has not added; design visual styles for additions without automatically placing them.
+- [ ] Block out one scene in Blender to test composition, camera, lighting, colors, and scale before making detailed models.
+- [ ] Turn the blockout into a visually finished sample only for checking asset quality; do not use it as a prefilled new world.
+- [ ] Design reusable model families such as several house shapes, tree types, rocks, and path pieces that fit the same visual guide.
+- [ ] Create useful model variations with changes to shape, material, and size rather than duplicating identical scenery everywhere.
+- [ ] Preview exported models in VS Code with the **glTF Tools** extension by Cesium (`cesium.gltf-vscode`) to inspect glTF/GLB files.
+- [ ] Use the extension's glTF validation to catch broken model files before adding them to the app.
+- [ ] Treat the VS Code extension as a model preview and validation helper; still check the model inside WorldWeaver because the app has its own camera, lights, colors, and layout.
+- [ ] Use Blender to fix visual problems that a preview reveals, then export and check the model again.
+- [ ] Export suitable assets as `.glb` so the model and its textures can travel together as one file.
+- [ ] Review the result from the player's camera angle and at both close and far distances; a model that looks good in Blender may be hard to read in the game.
+- [ ] Keep asset names, folders, scale, and materials consistent so the generator can find and reuse them.
+- [ ] Finish and review one cohesive set of assets before adding lots of different styles.
+
 ### Asset preparation
 
 - [ ] Download the selected Kenney Nature Kit and Building Kit archives.
