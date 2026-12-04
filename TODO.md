@@ -48,9 +48,13 @@ These are present in the reviewed source. Keep them working while adding new cap
 
 ## Product target
 
-Make WorldWeaver feel like a world that grows from the user's ideas: start at Earth, choose a place, travel into a detailed 3D scene, and see the places, objects, residents, and events there. Keep world creation honest and understandable: supported ideas should become visible results, and unsupported ideas should get a clear explanation or a useful substitute.
+WorldWeaver's goal is to let a prompt define a world's **DNA**: a structured blueprint for how that world is built and how its parts affect one another. From that blueprint, the app should make the whole world—its terrain, climate, oceans, biomes, resources, lifeforms, places, people, cultures, rules, and events—and let the player explore it from Earth down to a local 3D scene.
 
-**Important design rule:** build with reusable models, scene pieces, and chunks. Do not create every terrain tile or prop one by one with AI. Make a compact, polished scene first, then reuse the same building blocks to make larger worlds efficiently.
+The world should feel like one connected system. For example, climate shapes the biomes; biomes shape which plants and animals can live there; resources influence where people build; and places, relationships, and world rules shape residents' routines and events. A world can be fantastical and still have consistent rules.
+
+The first reference village is only a **visual quality benchmark** for models, lighting, camera, and controls. It is not the finished world generator and must not become a fixed village copied into every prompt. The generator must be able to make different kinds of complete worlds from the user's ideas.
+
+**Important design rule:** make worlds from reusable systems, models, scene pieces, and chunks. Do not create every terrain tile or prop one by one with AI. Generate a structured world blueprint, use efficient procedural rules and reusable assets to build it, and show a clear fallback when a requested feature is not supported.
 
 ## Recommended build order
 
@@ -186,10 +190,26 @@ Make WorldWeaver feel like a world that grows from the user's ideas: start at Ea
 
 **Phase 5 is done when:** a player can go from Earth to a local 3D scene, explore and select its contents, then return to Earth without losing their place.
 
-## Phase 6 — Turn prompts into reusable world layouts
+## Phase 6 — Build the world's DNA and generate the complete world
 
+- [ ] Define a versioned World DNA data structure: a structured blueprint, not one long unorganized prompt.
+- [ ] Store the original prompt, world seed, world identity, and chosen generation options in the blueprint.
+- [ ] Include world-scale properties when relevant, such as land and ocean layout, climate, day length, sky, gravity, and special rules.
+- [ ] Describe regions with connected data for terrain, climate, biomes, resources, and landmarks.
+- [ ] Describe ecosystems with plants, animals, and other lifeforms that fit the world's regions and rules.
+- [ ] Give generated species visible traits, needs, habitats, and adaptations that match their environment.
+- [ ] Describe settlements, buildings, cultures, and routines in ways that fit local resources and world conditions.
+- [ ] Describe residents with appearance, personality, home, interests, relationships, goals, and memories.
+- [ ] Describe world rules such as ordinary physics, fantasy rules, or special environmental limits.
+- [ ] Describe event rules that connect weather, ecosystems, places, and residents.
+- [ ] Convert the user's prompt into the World DNA blueprint before building the scene.
+- [ ] Keep the blueprint inspectable so the player can see the main choices used to make their world.
+- [ ] Let the player change parts of the blueprint without losing unrelated world details.
+- [ ] Define how one blueprint change updates dependent details; for example, a climate change may affect biomes, species, and settlements.
+- [ ] Validate the blueprint for missing or conflicting information and choose sensible defaults.
+- [ ] Keep a clear, honest note when an idea could not be represented or simulated.
 - [ ] Convert the existing world object into a clear scene description for renderer use.
-- [ ] Map each supported prompt theme to scene settings such as biome, terrain, palette, and landmark types.
+- [ ] Map supported prompt ideas to scene settings such as biome, terrain, palette, lifeforms, and landmark types.
 - [ ] Turn recognized prompt details into a structured list of places, residents, and objects.
 - [ ] Connect each structured item to an asset catalog entry or an explicit fallback.
 - [ ] Keep the existing deterministic seed so the same prompt and saved world can reproduce placement.
@@ -211,7 +231,7 @@ Make WorldWeaver feel like a world that grows from the user's ideas: start at Ea
 - [ ] If an AI service is added later, explain what data is sent and provide clear loading and error states.
 - [ ] Do not claim that a world is unlimited, AI-generated, or fully simulated unless the implementation supports that claim.
 
-**Phase 6 is done when:** supported prompts produce repeatable scenes from reusable assets, unsupported details receive an honest fallback, and scene size does not grow by creating every tile separately.
+**Phase 6 is done when:** a prompt produces a saved, inspectable World DNA blueprint and a coherent world whose terrain, climate, biomes, life, places, people, and rules fit together; repeated generation with the same seed is consistent; unsupported details receive an honest fallback; and scene size does not grow by creating every tile separately.
 
 ## Phase 7 — Improve residents, events, and progression
 
