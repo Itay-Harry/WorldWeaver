@@ -40,6 +40,7 @@ These are present in the reviewed source. Keep them working while adding new cap
 
 - [ ] The central visual goal is not built yet: there is no real 3D Earth, no 3D local scene, and no Earth-to-world transition.
 - [ ] Prompt-based world creation currently selects from code-defined patterns and examples; it does not create unlimited content from natural language.
+- [ ] A fresh install currently falls back to a prefilled sample town; change the starting state to a truly empty Earth with no modeled life or structures.
 - [ ] The existing Earth map shows world markers, but those markers are not a detailed explorable landscape.
 - [ ] The planned Kenney packs are documented but absent from the repository; the asset credit document says archive inspection is still pending.
 - [ ] The current source is concentrated in one large `app.js`; new 3D rendering should not make it harder to maintain.
@@ -48,21 +49,25 @@ These are present in the reviewed source. Keep them working while adding new cap
 
 ## Product target
 
-WorldWeaver's goal is to let a prompt define a world's **DNA**: a structured blueprint for how that world is built and how its parts affect one another. From that blueprint, the app should make the whole world—its terrain, climate, oceans, biomes, resources, lifeforms, places, people, cultures, rules, and events—and let the player explore it from Earth down to a local 3D scene.
+WorldWeaver starts with an **empty Earth**: the planet is there, but there are no people, animals, plants, buildings, towns, or other life and structures in the simulation. The player grows it slowly, one request or action at a time.
 
-The world should feel like one connected system. For example, climate shapes the biomes; biomes shape which plants and animals can live there; resources influence where people build; and places, relationships, and world rules shape residents' routines and events. A world can be fantastical and still have consistent rules.
+The world's **DNA** is its living, saved blueprint: it records exactly what the player has added, the details of each thing, and the rules connecting those things. Each instruction should add or change only what the player asked for. If the player never adds humans, the world has no humans. Do not fill in a default town, animals, plants, or civilization just because they are common on Earth.
 
-The first reference village is only a **visual quality benchmark** for models, lighting, camera, and controls. It is not the finished world generator and must not become a fixed village copied into every prompt. The generator must be able to make different kinds of complete worlds from the user's ideas.
+The player might add an ocean, then a kind of plant, then an animal, then people, and later a settlement. Keep every accepted addition in the world. As the player advances time, the simulation can slowly develop populations and relationships from the life and conditions that were actually introduced. New details should follow the world's DNA and have understandable causes.
 
-**Important design rule:** make worlds from reusable systems, models, scene pieces, and chunks. Do not create every terrain tile or prop one by one with AI. Generate a structured world blueprint, use efficient procedural rules and reusable assets to build it, and show a clear fallback when a requested feature is not supported.
+The world should feel connected: climate can affect a plant only if climate and plants exist; plants can support animals only if the player introduced them and the world rules allow it; resources can influence settlements only after people and settlements have been added. Do not create missing links by silently inventing new kinds of life or civilization.
+
+The first reference village is only a **visual quality benchmark** for models, lighting, camera, and controls. It must not appear in a fresh world or become a fixed village copied into every world.
+
+**Important design rule:** add details incrementally and keep them persistent. Use reusable systems, models, scene pieces, and chunks to represent what the player has created. Do not create every terrain tile or prop one by one with AI. Show a clear fallback when a requested feature is not supported.
 
 ## Recommended build order
 
-1. Protect the current browser game and its saved-world format.
+1. Protect the current browser game and its saved-world format; define the empty-Earth start state and the rule that player instructions change the world incrementally.
 2. Improve the main screen layout and agree on a 3D visual reference.
 3. Add a Three.js renderer alongside the existing canvas, then move the Earth view into 3D.
 4. Build one small, polished local scene and a clear Earth-to-scene journey.
-5. Connect the existing prompt and world data to scene layouts using a reusable asset catalog.
+5. Build a cumulative World DNA and incremental change system, then render only what has been added using reusable assets.
 6. Improve resident behavior and progression after the scene experience works.
 7. Check accessibility, mobile behavior, performance, saved-world compatibility, and documentation.
 
@@ -190,51 +195,59 @@ The first reference village is only a **visual quality benchmark** for models, l
 
 **Phase 5 is done when:** a player can go from Earth to a local 3D scene, explore and select its contents, then return to Earth without losing their place.
 
-## Phase 6 — Build the world's DNA and generate the complete world
+## Phase 6 — Build the cumulative World DNA and incremental editor
 
-- [ ] Define a versioned World DNA data structure: a structured blueprint, not one long unorganized prompt.
-- [ ] Store the original prompt, world seed, world identity, and chosen generation options in the blueprint.
-- [ ] Include world-scale properties when relevant, such as land and ocean layout, climate, day length, sky, gravity, and special rules.
-- [ ] Describe regions with connected data for terrain, climate, biomes, resources, and landmarks.
-- [ ] Describe ecosystems with plants, animals, and other lifeforms that fit the world's regions and rules.
-- [ ] Give generated species visible traits, needs, habitats, and adaptations that match their environment.
-- [ ] Describe settlements, buildings, cultures, and routines in ways that fit local resources and world conditions.
-- [ ] Describe residents with appearance, personality, home, interests, relationships, goals, and memories.
-- [ ] Describe world rules such as ordinary physics, fantasy rules, or special environmental limits.
-- [ ] Describe event rules that connect weather, ecosystems, places, and residents.
-- [ ] Convert the user's prompt into the World DNA blueprint before building the scene.
-- [ ] Keep the blueprint inspectable so the player can see the main choices used to make their world.
-- [ ] Let the player change parts of the blueprint without losing unrelated world details.
-- [ ] Define how one blueprint change updates dependent details; for example, a climate change may affect biomes, species, and settlements.
-- [ ] Validate the blueprint for missing or conflicting information and choose sensible defaults.
-- [ ] Keep a clear, honest note when an idea could not be represented or simulated.
-- [ ] Convert the existing world object into a clear scene description for renderer use.
-- [ ] Map supported prompt ideas to scene settings such as biome, terrain, palette, lifeforms, and landmark types.
-- [ ] Turn recognized prompt details into a structured list of places, residents, and objects.
-- [ ] Connect each structured item to an asset catalog entry or an explicit fallback.
-- [ ] Keep the existing deterministic seed so the same prompt and saved world can reproduce placement.
-- [ ] Use procedural placement rules to create varied layouts from reusable models.
-- [ ] Use reusable modular pieces for large landmarks instead of hand-building every tile.
-- [ ] Generate only the nearby chunks needed around the camera.
-- [ ] Reuse or unload chunks as the camera moves to keep memory use controlled.
+- [ ] Define a versioned World DNA structure that stores the current world state, not a one-shot instruction to fill in a complete world.
+- [ ] Create a genuinely empty starting state: Earth only, with no modeled plants, animals, people, buildings, towns, or civilization.
+- [ ] Make the first screen clearly show that the world is empty and waiting for the player's first addition.
+- [ ] Do not silently insert a sample town, humans, animals, plants, or landmarks into a new world.
+- [ ] Store every player-approved addition with a stable ID, type, name, details, and place in the world.
+- [ ] Store the original instruction and the specific world changes it caused.
+- [ ] Treat each new instruction as a patch to the existing world; preserve all unrelated things already added.
+- [ ] Let one instruction add multiple details only when the player actually asked for those details.
+- [ ] Do not create humans just because the player asks for a town, and do not create animals just because the player asks for plants.
+- [ ] Ask a short question or show a preview when an instruction could change the world in several very different ways.
+- [ ] Show a clear success message describing exactly what was added, changed, or removed.
+- [ ] Provide undo for the last accepted world change.
+- [ ] Let the player inspect and edit the saved World DNA so they can control every current detail.
+- [ ] Keep a history of additions and changes so the player can see how the world grew.
+- [ ] Save the world seed and use it only for variation in details the player has asked to create.
+- [ ] Keep the same accepted additions and layout when the same save is reopened.
+- [ ] Build a rules list that records how existing things can affect each other.
+- [ ] Only activate ecosystem rules when the required lifeforms and conditions exist in the world.
+- [ ] Only activate human behavior and population rules after the player adds humans.
+- [ ] Let the player choose whether time is paused, advanced one step, or allowed to run.
+- [ ] Make time advancement the moment when configured growth and population changes may happen.
+- [ ] Explain why a population grew, changed, or stayed the same using the world conditions and rules.
+- [ ] Do not invent a new species, person, settlement, or civilization as an unexplained side effect.
+- [ ] Allow the player to remove an addition and show which dependent details may be affected before confirming.
+- [ ] Define what happens to dependent items when their supporting detail is removed.
+- [ ] Convert the current world state into scene data for the renderer without changing its meaning.
+- [ ] Map each added thing to an asset or a visual representation that matches its saved details.
+- [ ] Use reusable models, procedural placement, modular landmarks, and nearby chunks to render the world efficiently.
+- [ ] Generate only the nearby chunks needed around the camera and reuse or unload them as it moves.
 - [ ] Simplify distant scenery with level of detail or simpler models.
-- [ ] Avoid creating each tile, building, or prop as a separate AI image or separate expensive mesh.
-- [ ] Keep paths connected and entrances reachable in generated layouts.
-- [ ] Avoid overlapping houses, trees, paths, characters, and water.
-- [ ] Keep generated objects grounded on uneven terrain.
-- [ ] Keep consistent art direction when a world changes biome or level.
-- [ ] Add a readable fallback for an unsupported prompt detail.
-- [ ] Explain when a requested detail was not matched, and offer the nearest supported option.
-- [ ] Show real progress steps during generation rather than a fake delay.
-- [ ] Let the player cancel a generation that takes too long.
-- [ ] Keep the current no-network mode clearly described unless an AI service is actually connected.
+- [ ] Do not create every terrain tile, building, or prop as a separate AI image or expensive mesh.
+- [ ] Keep paths reachable and avoid overlapping or floating objects as the player adds scenery.
+- [ ] Show a readable fallback when a requested detail cannot be represented yet.
+- [ ] Keep the current offline mode clear unless an AI service is actually connected.
 - [ ] If an AI service is added later, explain what data is sent and provide clear loading and error states.
-- [ ] Do not claim that a world is unlimited, AI-generated, or fully simulated unless the implementation supports that claim.
 
-**Phase 6 is done when:** a prompt produces a saved, inspectable World DNA blueprint and a coherent world whose terrain, climate, biomes, life, places, people, and rules fit together; repeated generation with the same seed is consistent; unsupported details receive an honest fallback; and scene size does not grow by creating every tile separately.
+**Phase 6 is done when:** a new save contains only empty Earth; each instruction adds only its requested details; all additions persist and can be inspected; no humans or other life appear unless introduced; and any later population growth happens gradually through visible, understandable simulation rules.
 
-## Phase 7 — Improve residents, events, and progression
+## Phase 7 — Grow life and population only after the player adds it
 
+- [ ] Let the player add the first plant, animal, or other lifeform explicitly; keep the world lifeless until then.
+- [ ] Let the player add humans explicitly; never assume humans are present.
+- [ ] Give each introduced lifeform a clear name, appearance, traits, needs, habitat, and population count.
+- [ ] Show each introduced species' or resident's details in an inspectable panel.
+- [ ] Let a player choose a starting population when they introduce a population.
+- [ ] Keep population at zero until that lifeform or group is introduced.
+- [ ] Make population growth depend on introduced lifeforms, available resources, habitat, and the world's saved rules.
+- [ ] Advance population gradually through time steps instead of instantly filling the world.
+- [ ] Show the reasons behind births, growth, decline, migration, or extinction in simple language.
+- [ ] Allow the player to pause population changes and review what will happen next.
+- [ ] Keep new kinds of species or people from appearing without a player instruction or an explicit enabled rule.
 - [ ] Give each resident a clear name and visible appearance.
 - [ ] Show each resident's personality, interests, home, goals, relationships, and routine in the detail panel.
 - [ ] Connect each resident to a scene location so their position is visible in the 3D world.
@@ -256,7 +269,7 @@ The first reference village is only a **visual quality benchmark** for models, l
 - [ ] Add an event history the player can review without losing the current scene.
 - [ ] Keep event history and memories within a reasonable saved-data limit.
 
-**Phase 7 is done when:** residents and events are visible in the scene, their behavior reflects saved world data, and advancing a day creates a clear but honest change.
+**Phase 7 is done when:** the player can introduce life and people explicitly, observe populations develop one time step at a time, understand why changes happen, and keep the world empty of anything they have not added.
 
 ## Phase 8 — Save data and recovery
 
